@@ -1,0 +1,18 @@
+[Unit]
+Description=Stream Manager (Next.js RTMP restreaming UI)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/stream-manager
+Environment=NODE_ENV=production
+Environment=PORT=3000
+ExecStart=/usr/bin/npm start
+Restart=on-failure
+RestartSec=5
+# Optional: override ffmpeg path
+# Environment=FFMPEG_PATH=/usr/bin/ffmpeg
+
+[Install]
+WantedBy=multi-user.target
